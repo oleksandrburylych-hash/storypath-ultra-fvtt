@@ -1,5 +1,5 @@
 /** Static configuration for the Storypath Ultra system. Labels are localization keys. */
-export const SYSTEM_ID = "storypath-ultra-fvtt";
+export const SYSTEM_ID = "spu-bilingual-ru";
 
 /** Default artwork from game-icons.net (CC BY 3.0). See assets/icons/ATTRIBUTION.md. */
 const icon = name => `systems/${SYSTEM_ID}/assets/icons/${name}.svg`;

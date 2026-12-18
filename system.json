@@ -1,8 +1,8 @@
 {
-  "id": "storypath-ultra-fvtt",
+  "id": "spu-bilingual-ru",
   "title": "Storypath Ultra (EN + RU)",
   "description": "Storypath Ultra для Foundry VTT v14: двуязычные листы (английские термины с русским переводом), полный компендиум Core Manual на русском, конструктор персонажей. Based on the MIT-licensed \"spufoundry\" system by the Geek IO Dev Team.",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",
@@ -18,7 +18,7 @@
   ],
   "url": "https://github.com/oleksandrburylych-hash/storypath-ultra-fvtt",
   "manifest": "https://raw.githubusercontent.com/oleksandrburylych-hash/storypath-ultra-fvtt/main/system.json",
-  "download": "https://raw.githubusercontent.com/oleksandrburylych-hash/storypath-ultra-fvtt/main/release/storypath-ultra-fvtt.zip",
+  "download": "https://raw.githubusercontent.com/oleksandrburylych-hash/storypath-ultra-fvtt/main/release/spu-bilingual-ru.zip",
   "license": "LICENSE",
   "readme": "README.md",
   "esmodules": [
@@ -147,7 +147,7 @@
       "label": "Storypath Ultra · Items",
       "path": "packs/spu-items",
       "type": "Item",
-      "system": "storypath-ultra-fvtt",
+      "system": "spu-bilingual-ru",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -158,7 +158,7 @@
       "label": "Storypath Ultra · Antagonists",
       "path": "packs/spu-antagonists",
       "type": "Actor",
-      "system": "storypath-ultra-fvtt",
+      "system": "spu-bilingual-ru",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -169,7 +169,7 @@
       "label": "Storypath Ultra · Tables",
       "path": "packs/spu-tables",
       "type": "RollTable",
-      "system": "storypath-ultra-fvtt",
+      "system": "spu-bilingual-ru",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

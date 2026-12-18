@@ -45,7 +45,7 @@
 npm install
 node tools/build-packs.mjs --check   # только проверка
 node tools/build-packs.mjs           # пересобрать packs/
-python3 tools/package.py && cp dist/storypath-ultra-fvtt-*.zip release/storypath-ultra-fvtt.zip   # архив, который скачивает Foundry
+python3 tools/package.py && cp dist/spu-bilingual-ru-*.zip release/spu-bilingual-ru.zip   # архив, который скачивает Foundry
 ```
 
 ## Авторство и лицензии
