@@ -2,7 +2,7 @@
   "id": "spu-bilingual-ru",
   "title": "Storypath Ultra (EN + RU)",
   "description": "Storypath Ultra для Foundry VTT v14: двуязычные листы (английские термины с русским переводом), полный компендиум Core Manual на русском, конструктор персонажей. Based on the MIT-licensed \"spufoundry\" system by the Geek IO Dev Team.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",

@@ -20,9 +20,12 @@ import { RigData, RigSheet, SteamWarsCharacterSheet } from "./games/steamwars.mj
 import { JadestormCharacterSheet } from "./games/jadestorm.mjs";
 import { MonsterKingdomsCharacterSheet } from "./games/monsterkingdoms.mjs";
 import { setupBilingual } from "./bilingual.mjs";
+import { setupHelpMarks } from "./help-marks.mjs";
 
 // "Athletics (Атлетика)": the Russian of a game term is set in smaller type wherever it is shown.
 setupBilingual();
+// A hint opens from the "?" beside a label, not from the label itself.
+setupHelpMarks();
 
 Hooks.once("init", () => {
   CONFIG.SPU = SPU;
