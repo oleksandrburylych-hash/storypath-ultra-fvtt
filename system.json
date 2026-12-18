@@ -1,0 +1,190 @@
+{
+  "id": "storypath-ultra-fvtt",
+  "title": "Storypath Ultra (EN + RU)",
+  "description": "Storypath Ultra для Foundry VTT v14: двуязычные листы (английские термины с русским переводом), полный компендиум Core Manual на русском, конструктор персонажей. Based on the MIT-licensed \"spufoundry\" system by the Geek IO Dev Team.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "oleksandrburylych-hash"
+    },
+    {
+      "name": "Dragos_kai (Geek IO Dev Team) — original spufoundry system"
+    }
+  ],
+  "url": "https://github.com/oleksandrburylych-hash/storypath-ultra-fvtt",
+  "manifest": "https://raw.githubusercontent.com/oleksandrburylych-hash/storypath-ultra-fvtt/main/system.json",
+  "download": "https://raw.githubusercontent.com/oleksandrburylych-hash/storypath-ultra-fvtt/main/release/storypath-ultra-fvtt.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "esmodules": [
+    "scripts/entry.mjs"
+  ],
+  "styles": [
+    "assets/rpg-awesome/css/rpg-awesome.min.css",
+    "styles/spu.css",
+    "styles/atg.css",
+    "styles/curseborne.css",
+    "styles/twb.css",
+    "styles/lines.css",
+    "styles/builder-games.css",
+    "styles/bilingual.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography",
+          "notes",
+          "advantages",
+          "damnation",
+          "inheritance"
+        ]
+      },
+      "antagonist": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "settlement": {
+        "htmlFields": [
+          "special",
+          "notes"
+        ]
+      },
+      "rig": {
+        "htmlFields": [
+          "benefits",
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "path": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "edge": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "power": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trick": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "quality": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "statusEffect": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "areaEffect": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "tag": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "rule": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "technique": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "spell": {
+        "htmlFields": [
+          "description",
+          "advances"
+        ]
+      }
+    }
+  },
+  "primaryTokenAttribute": "injuries",
+  "socket": true,
+  "packs": [
+    {
+      "name": "spu-items",
+      "label": "Storypath Ultra · Items",
+      "path": "packs/spu-items",
+      "type": "Item",
+      "system": "storypath-ultra-fvtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "spu-antagonists",
+      "label": "Storypath Ultra · Antagonists",
+      "path": "packs/spu-antagonists",
+      "type": "Actor",
+      "system": "storypath-ultra-fvtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "spu-tables",
+      "label": "Storypath Ultra · Tables",
+      "path": "packs/spu-tables",
+      "type": "RollTable",
+      "system": "storypath-ultra-fvtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Storypath Ultra",
+      "sorting": "m",
+      "packs": [
+        "spu-items",
+        "spu-antagonists",
+        "spu-tables"
+      ]
+    }
+  ]
+}

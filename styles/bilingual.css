@@ -1,0 +1,23 @@
+/* The Russian of a bilingual game term: "Athletics (Атлетика)". See module/bilingual.mjs. */
+.spu-ru {
+  font-size: 0.78em;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+h1 .spu-ru, h2 .spu-ru, h3 .spu-ru, h4 .spu-ru { font-size: 0.7em; }
+
+/* Where a label has little room, the Russian goes on a line of its own under the English. */
+.spu .arena .trait-name .spu-ru,
+.spu .badge .spu-ru,
+.spu .injury-level h4 .spu-ru { display: block; line-height: 1.1; }
+.spu .arena .trait-name { white-space: normal; line-height: 1.15; }
+.spu .badge span { line-height: 1.15; text-align: center; }
+.spu .badge .spu-ru { font-size: 0.62rem; letter-spacing: 0; }
+.spu .injury-level h4 .spu-ru { font-size: 0.66rem; letter-spacing: 0; margin-top: 1px; }
+.spu .spu-header .xp { flex-wrap: wrap; row-gap: 0.25rem; }
+.spu .skills .trait-name { white-space: normal; }
+.spu .item-list .item-name .spu-ru, .spu .item-list .detail .spu-ru { white-space: normal; }
