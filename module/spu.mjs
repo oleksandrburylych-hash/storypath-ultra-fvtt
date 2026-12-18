@@ -1,4 +1,4 @@
-import { SPU, SYSTEM_ID } from "./config.mjs";
+import { SPU, SYSTEM_ID, shownGames } from "./config.mjs";
 import { CharacterData, AntagonistData } from "./data/actor.mjs";
 import * as itemData from "./data/item.mjs";
 import { SPUActor, SPUItem } from "./documents.mjs";
@@ -30,6 +30,12 @@ Hooks.once("init", () => {
     characterBuilder: options => SPUCharacterBuilder.open(options), momentum: Momentum };
   registerMomentum();
 
+  // The other Storypath Ultra games (At the Gates, Curseborne…) are offered in lists only when this is on.
+  game.settings.register(SYSTEM_ID, "otherGames", {
+    name: "SPU.Settings.otherGames.name", hint: "SPU.Settings.otherGames.hint",
+    scope: "world", config: true, type: Boolean, default: false, requiresReload: true
+  });
+
   // The game new characters are made for. Characters of other games can still be added to the same world.
   game.settings.register(SYSTEM_ID, "gameLine", {
     name: "SPU.Settings.gameLine.name",
@@ -37,7 +43,7 @@ Hooks.once("init", () => {
     scope: "world",
     config: true,
     type: String,
-    choices: Object.fromEntries(Object.entries(SPU.games).map(([k, g]) => [k, g.label])),
+    choices: Object.fromEntries(shownGames().map(([k, g]) => [k, g.label])),
     default: "core"
   });
 

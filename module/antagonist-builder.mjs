@@ -8,7 +8,7 @@
  * can be changed in place or copied, and one from a compendium is always copied into the world.
  */
 
-import { SPU, SYSTEM_ID } from "./config.mjs";
+import { SPU, SYSTEM_ID, shownGames } from "./config.mjs";
 import { tiersOf, detectTier, scaleTraits, tierTraits, retier, rulesetOf, parseEnhancements, enhancementText, POWER_NAMES } from "./antagonist-tiers.mjs";
 import { itemFolder } from "./importer/folders.mjs";
 
@@ -219,7 +219,7 @@ export class SPUAntagonistBuilder extends HandlebarsApplicationMixin(Application
     })) });
     return {
       draft: this.draft, sys, origin: this.origin,
-      games: Object.entries(SPU.games).map(([k, g]) => ({ value: k, label: loc(g.label), selected: k === this.gameKey })),
+      games: shownGames(this.gameKey).map(([k, g]) => ({ value: k, label: loc(g.label), selected: k === this.gameKey })),
       tiers: tiers.map((x, i) => ({ value: i, label: x.label, selected: i === this.tier })),
       tier, tierLine: fmt("SPU.Builder.template", { pools: `${tier.primary}/${tier.secondary}/${tier.desperation}`, enh: tier.enhancement,
         def: range(tier.defense), int: range(tier.integrity), inj: range(tier.injuries), arm: range(tier.armor) }),
@@ -245,7 +245,7 @@ export class SPUAntagonistBuilder extends HandlebarsApplicationMixin(Application
       powerName, isAtG: this.gameKey === "atg",
       changed: this.#loaded ? !foundry.utils.objectsEqual(this.#loaded, this.draft) : false,
       library: (view => ({ ...view, categories: view.categories.map(c => ({ value: c, label: c, selected: c === this.filters.category })) }))(this.#libraryView(await this.#loadLibrary())),
-      rulesets: Object.entries(SPU.games).map(([k, g]) => ({ value: k, label: loc(g.label), selected: k === this.filters.ruleset })),
+      rulesets: shownGames(this.filters.ruleset).map(([k, g]) => ({ value: k, label: loc(g.label), selected: k === this.filters.ruleset })),
       types: ITEM_TYPES.map(t => ({ value: t, label: loc(`TYPES.Item.${t}`), selected: t === this.filters.type })),
       sorts: ["category", "name"].map(v => ({ value: v, label: loc(`SPU.Builder.sort.${v}`), selected: v === this.filters.sort })),
       filters: this.filters

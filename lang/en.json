@@ -29,7 +29,10 @@
       "twb": "The World Below",
       "sw": "Trinity Continuum: Steam Wars (draft)",
       "jadestorm": "Jadestorm (draft)",
-      "mk": "Monster Kingdoms (draft)"
+      "mk": "Monster Kingdoms (draft)",
+      "pinfall": "Pinfall from Grace",
+      "gvp": "Galaxy Vortex Prime",
+      "gdw": "Guardians of the Dying World"
     },
     "Settings": {
       "gameLine": {
@@ -52,7 +55,11 @@
         "name": "At the Gates: limit techniques and spells",
         "hint": "Techniques dropped on an At the Gates sheet must come from an Art the character's Paths teach, and spells from her Pillar. The Gamemaster can hold Shift to add one anyway."
       },
-      "allGames": "All Storypath Ultra games"
+      "allGames": "All Storypath Ultra games",
+      "otherGames": {
+        "name": "Show the other Storypath Ultra games",
+        "hint": "Offer At the Gates, Curseborne, The World Below, Steam Wars, Jadestorm and Monster Kingdoms in the lists of games. Off: only the Core Manual and its three settings are listed."
+      }
     },
     "Sheet": {
       "character": "Storypath Ultra character sheet",
@@ -1746,7 +1753,151 @@
       "generatorsFrom": "Suggested by {names}. Choose one, or write your own.",
       "generatorsNone": "None of the Paths chosen so far lists any. Choose the Path that does, or write one in.",
       "generatorOwn": "or write your own",
-      "tagFrom": "Suggested in: {games}."
+      "tagFrom": "Suggested in: {games}.",
+      "pinfall": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "Who the hero is and what they do. Every hero is a wrestler joined with an angel (Core Manual p.123)."
+          },
+          "choir": {
+            "title": "Angelic Choir",
+            "rule": "Always the Major Path: 6 Skill dots, 10 Attribute dots in its Arenas (every Attribute starts at 1), 3 contact dots, a bond rated 2. Name your angel (p.123)."
+          },
+          "minor": {
+            "title": "Minor Paths",
+            "rule": "One Before Times Path and one Wrestling Style Path. Each: 3 Skill dots, 4 Attribute dots, 1 contact dot, a bond rated 1 (p.124)."
+          },
+          "template": {
+            "title": "Angelic template",
+            "rule": "Grace 1, then one more Grace or one Attribute dot. Style Enhancement +1. Three miracles: Summon Ring, one more universal miracle and one of your choir. A positive bond 1 with your angel and a bond 1 with the Audience (p.124)."
+          },
+          "finalize": {
+            "title": "Finalize",
+            "rule": "3 more Skill dots anywhere (at least 1 in Close Combat if it is 0). Defense 1, Integrity 1, 7 Injury boxes, one tag per contact dot (p.125)."
+          },
+          "aspirations": {
+            "title": "Aspirations",
+            "rule": "One long-term Aspiration and two short-term ones; they can be filled in later (p.125)."
+          }
+        },
+        "slot": {
+          "choir": "Angelic Choir",
+          "before": "Before Times",
+          "style": "Wrestling Style"
+        },
+        "group": {
+          "miracles": "Miracles"
+        },
+        "field": {
+          "template": "Template notes"
+        },
+        "bonds": "A bond rated 2 from the Choir and a bond rated 1 from each Minor Path. Add the bond with your angel and with the Audience here too.",
+        "groupHint": {
+          "miracles": "Summon Ring, one more universal miracle and one miracle of your choir."
+        },
+        "fieldHint": {
+          "template": "Grace, the extra Grace or Attribute dot you chose, your angel's name, face or heel."
+        }
+      },
+      "gvp": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "Who the character is and what they do; human or alien (Core Manual p.171)."
+          },
+          "assignment": {
+            "title": "Assignment",
+            "rule": "Always the Major Path: 6 Skill dots, 10 Attribute dots in its Arenas (every Attribute starts at 1), 3 contact dots, a bond rated 2, and its +1 stacking Enhancement to one of two Skills (p.171)."
+          },
+          "minor": {
+            "title": "Allegiance and Ambition",
+            "rule": "The two Minor Paths. Each: 3 Skill dots, 4 Attribute dots, 1 contact dot, a bond rated 1 (p.172)."
+          },
+          "template": {
+            "title": "Esper template",
+            "rule": "Esper awareness 1. One more Attribute dot (add it on the sheet). One esper core: its passive and its one-dot node. Your species' origin features, and 3 more dots of Edges (p.172)."
+          },
+          "finalize": {
+            "title": "Finalize",
+            "rule": "3 more Skill dots anywhere. Defense 1, Integrity 1, 7 Injury boxes, one tag per contact dot (p.173)."
+          },
+          "aspirations": {
+            "title": "Aspirations",
+            "rule": "One long-term Aspiration and two short-term ones; they can be filled in later (p.173)."
+          }
+        },
+        "slot": {
+          "assignment": "Assignment",
+          "allegiance": "Allegiance",
+          "ambition": "Ambition"
+        },
+        "group": {
+          "powers": "Esper powers",
+          "edges": "Edges"
+        },
+        "field": {
+          "template": "Template notes"
+        },
+        "bonds": "A bond rated 2 from the Assignment and a bond rated 1 from each Minor Path.",
+        "groupHint": {
+          "powers": "The passive of one esper core and its one-dot node.",
+          "edges": "The Edges your species gives (see its entry under Rules), and 3 more dots of your choice."
+        },
+        "fieldHint": {
+          "template": "Species, esper awareness, which Attribute got the extra dot."
+        }
+      },
+      "gdw": {
+        "step": {
+          "concept": {
+            "title": "Concept",
+            "rule": "Who the Guardian is and what they want (Core Manual p.218)."
+          },
+          "role": {
+            "title": "Role",
+            "rule": "Always the Major Path, a Role with one of its specializations: 6 Skill dots, 10 Attribute dots in its Arenas (every Attribute starts at 1), 3 contact dots, a bond rated 2, two powers and one relic (p.218)."
+          },
+          "minor": {
+            "title": "Hometown and Origin",
+            "rule": "The two Minor Paths. Each: 3 Skill dots, 4 Attribute dots, 1 contact dot, a bond rated 1 (p.220)."
+          },
+          "template": {
+            "title": "Ancestry and attunement",
+            "rule": "Your ancestry's fixed power and one more of your choice; the Role's power and your specialization's power. Choose one of the six elements and note its benefit (p.220)."
+          },
+          "finalize": {
+            "title": "Finalize",
+            "rule": "3 more Skill dots anywhere. Defense 1, Integrity 1, 7 Injury boxes, one tag per contact dot, the arcana pool (p.221)."
+          },
+          "aspirations": {
+            "title": "Aspirations",
+            "rule": "One long-term Aspiration and two short-term ones; they can be filled in later (p.221)."
+          }
+        },
+        "slot": {
+          "role": "Role",
+          "hometown": "Hometown",
+          "origin": "Origin"
+        },
+        "group": {
+          "powers": "Powers",
+          "edges": "Edges",
+          "gear": "Relic"
+        },
+        "field": {
+          "template": "Template notes"
+        },
+        "bonds": "A bond rated 2 from the Role and a bond rated 1 from each Minor Path.",
+        "groupHint": {
+          "powers": "The Role's power, your specialization's power, your ancestry's fixed power and one more ancestry power.",
+          "edges": "A new character has no Edges; they are bought with experience (4 each).",
+          "gear": "One relic your Role allows."
+        },
+        "fieldHint": {
+          "template": "Ancestry, elemental attunement and its benefit, arcana pool."
+        }
+      }
     }
   }
 }

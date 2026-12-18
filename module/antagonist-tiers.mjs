@@ -156,6 +156,10 @@ export function rulesetOf(...texts) {
   if ( /steam wars/.test(s) ) return "sw";
   if ( /jadestorm/.test(s) ) return "jadestorm";
   if ( /monster kingdoms/.test(s) ) return "mk";
+  // The three settings of the Core Manual, named in an entry's source.
+  if ( /pinfall from grace/.test(s) ) return "pinfall";
+  if ( /galaxy vortex prime/.test(s) ) return "gvp";
+  if ( /guardians of the dying world/.test(s) ) return "gdw";
   if ( /storypath|core|tasty bit/.test(s) ) return "core";
   return "";
 }

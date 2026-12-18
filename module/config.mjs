@@ -19,15 +19,19 @@ export const SPU = {
   /** Game lines this system can present. Each later game adds its own entry (and sheet options). */
   games: {
     core: { label: "SPU.Game.core", sheet: null },
+    // The three example settings printed in the Core Manual (chapters four to six).
+    pinfall: { label: "SPU.Game.pinfall", sheet: null },
+    gvp: { label: "SPU.Game.gvp", sheet: null },
+    gdw: { label: "SPU.Game.gdw", sheet: null },
     // At the Gates holds at most twice the number of players in the Momentum pool (p.123).
-    atg: { label: "SPU.Game.atg", sheet: "AtGCharacterSheet", momentumCap: 2, logo: `systems/${SYSTEM_ID}/assets/book/at-the-gates-logo.webp` },
-    curseborne: { label: "SPU.Game.curseborne", sheet: "CurseborneCharacterSheet", logo: `systems/${SYSTEM_ID}/assets/book/curseborne-logo.webp` },
+    atg: { line: true, label: "SPU.Game.atg", sheet: "AtGCharacterSheet", momentumCap: 2, logo: `systems/${SYSTEM_ID}/assets/book/at-the-gates-logo.webp` },
+    curseborne: { line: true, label: "SPU.Game.curseborne", sheet: "CurseborneCharacterSheet", logo: `systems/${SYSTEM_ID}/assets/book/curseborne-logo.webp` },
     // The World Below holds at most three times the number of players in the Momentum pool (p.116).
-    twb: { label: "SPU.Game.twb", sheet: "TWBCharacterSheet", momentumCap: 3, logo: `systems/${SYSTEM_ID}/assets/book/the-world-below-logo.webp` },
+    twb: { line: true, label: "SPU.Game.twb", sheet: "TWBCharacterSheet", momentumCap: 3, logo: `systems/${SYSTEM_ID}/assets/book/the-world-below-logo.webp` },
     // Read from draft manuscripts: these three can change before their books are printed.
-    sw: { label: "SPU.Game.sw", sheet: "SteamWarsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/steam-wars-logo.webp` },
-    jadestorm: { label: "SPU.Game.jadestorm", sheet: "JadestormCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/jadestorm-logo.webp` },
-    mk: { label: "SPU.Game.mk", sheet: "MonsterKingdomsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/monster-kingdoms-logo.webp` }
+    sw: { line: true, label: "SPU.Game.sw", sheet: "SteamWarsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/steam-wars-logo.webp` },
+    jadestorm: { line: true, label: "SPU.Game.jadestorm", sheet: "JadestormCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/jadestorm-logo.webp` },
+    mk: { line: true, label: "SPU.Game.mk", sheet: "MonsterKingdomsCharacterSheet", draft: true, logo: `systems/${SYSTEM_ID}/assets/book/monster-kingdoms-logo.webp` }
   },
 
   /**
@@ -116,4 +120,15 @@ export const SPU = {
 /** Build a {key: localizationKey} choices object. */
 export function choices(keys, prefix) {
   return Object.fromEntries(keys.map(k => [k, `${prefix}.${k}`]));
+}
+
+/**
+ * The games offered in a list: the Core Manual and its three settings, and the other Storypath Ultra games only
+ * when the world turns them on. A game already chosen (`keep`) is always listed, so nothing loses its value.
+ * @returns {[string, object][]}
+ */
+export function shownGames(keep) {
+  let others = false;
+  try { others = game.settings.get(SYSTEM_ID, "otherGames"); } catch { others = false; }
+  return Object.entries(SPU.games).filter(([k, g]) => others || !g.line || (k === keep));
 }

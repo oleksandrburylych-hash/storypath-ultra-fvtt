@@ -14,7 +14,7 @@
 **Особая способность Главного Пути:** доступ к Приёму «Детективное чутьё» (Detective’s Hunch, 2 попадания): в расследовании вместо улики получите следующую зацепку.
 **Второстепенный Путь:** 3 умственные и 1 физическая точка.
 
-[path] Diligentia: Example Path (Дилигенция: пример Пути) | p.63 | category=Pinfall from Grace: Angelic Choir; skills=leadership, medicine, survival; arenas=Major: 3 Mental, 5 Physical, 2 Social; Minor: 1 Mental, 3 Physical, 0 Social; contacts=тренер по физической подготовке, строитель, отчаявшийся собиратель припасов
+[path] Diligentia: Example Path (Дилигенция: пример Пути) | p.63 | category=Example Path; skills=leadership, medicine, survival; arenas=Major: 3 Mental, 5 Physical, 2 Social; Minor: 1 Mental, 3 Physical, 0 Social; contacts=тренер по физической подготовке, строитель, отчаявшийся собиратель припасов
 Пример Пути из главы «Расширение» (ангельский хор из сеттинга Pinfall from Grace). Ангелы Дилигенции — усердные, неутомимые духи, которые гонят носителя до предела выносливости, говорят с ним низким неумолимым голосом и умножают его грубую силу.
 **Навыки Пути:** Лидерство (Leadership), Медицина (Medicine), Выживание (Survival).
 **Главный Путь:** 3 умственные, 5 физических, 2 социальные точки характеристик.

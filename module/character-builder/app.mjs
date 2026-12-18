@@ -7,7 +7,7 @@
  * character in the Actors tab, which locks the card.
  */
 
-import { SPU, SYSTEM_ID } from "../config.mjs";
+import { SPU, SYSTEM_ID, shownGames } from "../config.mjs";
 import { rulesetOf } from "../antagonist-tiers.mjs";
 import { fillEnhancements } from "../enhancement-reader.mjs";
 import { skillTooltip, attributeTooltip } from "../skill-notes.mjs";
@@ -19,7 +19,7 @@ import { GAMES, GAME_KEYS, REVIEW, ARENAS, ATTRIBUTE_KEYS, SKILL_KEYS, stepKeys,
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const FLAG = "characterBuilder";
 const GAME_STEP = "game";
-const TYPES = ["path", "edge", "spell", "technique", "equipment"];
+const TYPES = ["path", "edge", "power", "spell", "technique", "equipment"];
 const LIBRARY_LIMIT = 80;
 const PATH_EXTRAS = ["prerequisites", "techniques", "art", "magic", "secretSpell", "equipment"];
 const t = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
@@ -49,7 +49,7 @@ async function loadCatalog() {
     const text = strip(sys?.description);
     out.push({
       uuid, name, type, where, game: own || rulesetOf(packTitle, sys?.source) || "",
-      category: sys?.category || (folder ?? []).join(" › "), kind: sys?.kind ?? "", pillar: sys?.pillar ?? "", block: sys?.block ?? "", art: sys?.art ?? "",
+      category: sys?.category || sys?.suite || (folder ?? []).join(" › "), kind: sys?.kind ?? "", pillar: sys?.pillar ?? "", block: sys?.block ?? "", art: sys?.art ?? "",
       rating: int(sys?.rating), prerequisites: sys?.prerequisites ?? "", skills: [...(sys?.skills ?? [])], arenas: sys?.arenas ?? "", contacts: sys?.contacts ?? "",
       hint: text.slice(0, 360) + (text.length > 360 ? "…" : ""),
       // The whole text, for reading before choosing; and what a Path says about techniques, magic and gear.
@@ -62,7 +62,7 @@ async function loadCatalog() {
   for ( const i of game.items.filter(i => TYPES.includes(i.type) && i.testUserPermission(game.user, "OBSERVER")) ) {
     add(i.uuid, i.name, i.type, i.system, t("SPU.Builder.world"), "", i.getFlag(SYSTEM_ID, "folder"));
   }
-  const fields = ["folder", "system.source", "system.game", "system.category", "system.kind", "system.pillar", "system.block", "system.art", "system.rating",
+  const fields = ["folder", "system.source", "system.game", "system.category", "system.suite", "system.kind", "system.pillar", "system.block", "system.art", "system.rating",
     "system.prerequisites", "system.skills", "system.arenas", "system.contacts", "system.description", "system.techniques", "system.magic", "system.secretSpell", "system.equipment", "system.echelon",
     `flags.${SYSTEM_ID}.folder`];
   for ( const pack of game.packs ) {
@@ -184,7 +184,7 @@ export class SPUCharacterBuilder extends HandlebarsApplicationMixin(ApplicationV
       tagOptions: contactTagOptions(t)
     };
     if ( context.isGameStep ) {
-      context.games = GAME_KEYS.map(key => ({ value: key, label: t(SPU.games[key].label), selected: key === g }));
+      context.games = GAME_KEYS.filter(key => shownGames(g).some(([k]) => k === key)).map(key => ({ value: key, label: t(SPU.games[key].label), selected: key === g }));
       context.gameSteps = spec.steps.map((s, i) => ({ n: i + 1, title: t(`SPU.CB.${g}.step.${s.key}.title`) }));
       context.catalogCount = cat.list.filter(e => e.game === g).length;
     }

@@ -54,6 +54,58 @@ export const GAMES = {
     ]
   },
 
+  // Pinfall from Grace, Body Slams from Hell (Core Manual pp.123-125): the Angelic Choir is always the Major Path.
+  pinfall: {
+    slots: [one("choir", "angelic choir"), one("before", "before times"), one("style", "wrestling style")],
+    majors: ["choir"], contacts: "path", freeSkills: 3,
+    groups: { miracles: { types: ["power"], filter: { pillar: "miracle" }, budget: { count: 3 } } },
+    steps: [
+      { key: "concept", parts: [{ type: "identity" }] },
+      { key: "choir", parts: [{ type: "path", slot: "choir" }] },
+      { key: "minor", parts: [{ type: "path", slot: "before" }, { type: "path", slot: "style" }, { type: "bonds" }] },
+      { key: "template", parts: [{ type: "picks", group: "miracles" }, { type: "fields", fields: [field("template", "notes", "area")] }] },
+      { key: "finalize", parts: [{ type: "skills" }, { type: "stats" }] },
+      { key: "aspirations", parts: [{ type: "aspirations" }] }
+    ]
+  },
+
+  // Galaxy Vortex Prime (Core Manual pp.171-173): the Assignment is always the Major Path.
+  gvp: {
+    slots: [one("assignment", "assignment"), one("allegiance", "allegiance"), one("ambition", "ambition")],
+    majors: ["assignment"], contacts: "path", freeSkills: 3,
+    groups: {
+      powers: { types: ["power"], filter: { pillar: "esper" }, budget: null },
+      edges: { types: ["edge"], filter: { kind: "edge" }, budget: null }
+    },
+    steps: [
+      { key: "concept", parts: [{ type: "identity" }] },
+      { key: "assignment", parts: [{ type: "path", slot: "assignment" }] },
+      { key: "minor", parts: [{ type: "path", slot: "allegiance" }, { type: "path", slot: "ambition" }, { type: "bonds" }] },
+      { key: "template", parts: [{ type: "picks", group: "powers" }, { type: "picks", group: "edges" }, { type: "fields", fields: [field("template", "notes", "area")] }] },
+      { key: "finalize", parts: [{ type: "skills" }, { type: "stats" }] },
+      { key: "aspirations", parts: [{ type: "aspirations" }] }
+    ]
+  },
+
+  // Guardians of the Dying World (Core Manual pp.218-221): the Role is always the Major Path.
+  gdw: {
+    slots: [one("role", "role"), one("hometown", "hometown"), one("origin", "origin")],
+    majors: ["role"], contacts: "path", freeSkills: 3,
+    groups: {
+      powers: { types: ["power"], filter: { pillar: "^(?!.*(antagonist|elemental))" }, budget: null },
+      edges: { types: ["edge"], filter: { kind: "edge" }, budget: null },
+      gear: { types: ["equipment"], budget: { count: 1 }, optional: true }
+    },
+    steps: [
+      { key: "concept", parts: [{ type: "identity" }] },
+      { key: "role", parts: [{ type: "path", slot: "role" }, { type: "picks", group: "gear" }] },
+      { key: "minor", parts: [{ type: "path", slot: "hometown" }, { type: "path", slot: "origin" }, { type: "bonds" }] },
+      { key: "template", parts: [{ type: "picks", group: "powers" }, { type: "picks", group: "edges" }, { type: "fields", fields: [field("template", "notes", "area")] }] },
+      { key: "finalize", parts: [{ type: "skills" }, { type: "stats" }] },
+      { key: "aspirations", parts: [{ type: "aspirations" }] }
+    ]
+  },
+
   atg: {
     slots: [one("heritage", "heritage"), one("upbringing", "upbringing"), one("profession", "^profession")],
     // At the Gates has no Major and Minor Paths: a Heritage and an Upbringing each give 4 Attribute dots and 3 Skill

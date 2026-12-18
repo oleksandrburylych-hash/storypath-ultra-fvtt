@@ -1,4 +1,4 @@
-import { SPU, SYSTEM_ID } from "../config.mjs";
+import { SPU, SYSTEM_ID, shownGames } from "../config.mjs";
 import { skillTooltip, attributeTooltip } from "../skill-notes.mjs";
 import { contactTagOptions } from "../character-builder/rules.mjs";
 
@@ -49,7 +49,7 @@ export class SPUActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       desc: await this._descriptions(actor.items),
       editable: this.isEditable,
       owner: actor.isOwner,
-      games: Object.fromEntries(Object.entries(SPU.games).map(([k, g]) => [k, game.i18n.localize(g.label)])),
+      games: Object.fromEntries(shownGames(actor.system.game).map(([k, g]) => [k, game.i18n.localize(g.label)])),
       logo: SPU.logo
     });
   }

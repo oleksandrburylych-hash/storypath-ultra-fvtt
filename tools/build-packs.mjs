@@ -86,8 +86,12 @@ function enhancementList(text, source) {
   });
 }
 
+/** The game a Path is for, from the book it is printed in. */
+const gameOf = source => (/pinfall from grace/i.test(source) ? "pinfall" : /galaxy vortex prime/i.test(source) ? "gvp" : /guardians of the dying world/i.test(source) ? "gdw" : "core");
+
 function itemSystem(type, f, source, lines) {
   const system = { source, description: html(lines) };
+  if ( type === "path" ) system.game = gameOf(source);
   for ( const [k, v] of Object.entries(f) ) {
     if ( NUMBERS.has(k) ) system[k] = Number(v);
     else if ( BOOLEANS.has(k) ) system[k] = v === "true";

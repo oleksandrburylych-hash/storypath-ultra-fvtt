@@ -8,6 +8,7 @@ import { SPU, SYSTEM_ID } from "./config.mjs";
 
 /** Which game each setting belongs to; "all" for those every game uses. */
 const SETTING_GAMES = {
+  otherGames: "all",
   gameLine: "all",
   momentumPlayers: "all",
   momentumAuto: "all",
