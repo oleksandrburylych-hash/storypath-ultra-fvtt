@@ -166,11 +166,14 @@ function draw() {
   const { value, max, players } = Momentum;
   const state = Momentum.desperate ? "desperate" : (Momentum.ready ? "ready" : "");
   box.className = state;
+  // No tooltips here: the label, the two buttons and the state say what the box does.
   box.innerHTML = `
-    <span class="grip" data-tooltip="${loc("SPU.Momentum.drag")}">${loc("SPU.Momentum.label")}</span>
-    <button type="button" data-momentum="-1" data-tooltip="${loc("SPU.Momentum.spendOne")}" ${value < 1 ? "disabled" : ""}>&minus;</button>
-    <strong>${value}</strong>${max ? `<span class="max">/ ${max}</span>` : ""}
-    <button type="button" data-momentum="1" data-tooltip="${loc("SPU.Momentum.addOne")}" ${(max && value >= max) ? "disabled" : ""}>+</button>
-    ${game.user.isGM ? `<button type="button" class="session" data-momentum="session" data-tooltip="${game.i18n.format("SPU.Momentum.session", { players })}"><i class="fa-solid fa-rotate-left" inert></i></button>` : ""}
+    <span class="grip">${loc("SPU.Momentum.label")}</span>
+    <div class="pool">
+      <button type="button" data-momentum="-1" aria-label="−1" ${value < 1 ? "disabled" : ""}>&minus;</button>
+      <span class="count"><strong>${value}</strong>${max ? `<span class="max">/ ${max}</span>` : ""}</span>
+      <button type="button" data-momentum="1" aria-label="+1" ${(max && value >= max) ? "disabled" : ""}>+</button>
+      ${game.user.isGM ? `<button type="button" class="session" data-momentum="session" aria-label="${players}"><i class="fa-solid fa-rotate-left" inert></i></button>` : ""}
+    </div>
     ${state ? `<em>${loc(`SPU.Momentum.${state}`)}</em>` : ""}`;
 }
